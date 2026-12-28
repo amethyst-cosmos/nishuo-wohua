@@ -1,0 +1,17 @@
+.studyTable{max-width:100%;min-width:0;overflow:auto;overscroll-behavior-inline:contain}
+.studyTable table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.38;font-variant-numeric:tabular-nums;color:#193846}
+.studyTable caption{text-align:left;font-weight:650;color:#47606a;padding:2px 0 8px}
+.studyTable td,.studyTable th{text-align:right;padding:7px 8px;border-bottom:1px solid #d8e0d8;min-width:4.6em}
+.studyTable th:first-child{text-align:left}
+.studyTable thead{background:#e9f0ec;color:#294c53;font-size:13px}
+.studyTable .selectable{cursor:pointer}
+.studyTable .selectable th{padding:0}
+.studyTable button{padding:6px 8px;text-align:left;min-height:36px;width:100%;color:#005d56}
+.studyTable button:focus-visible{outline-offset:-3px}
+.studyTable button::before{content:'○';display:inline-block;margin-right:.48em}
+.studyTable button[aria-pressed=true]::before{content:'●'}
+.studyTable tr.selectable:hover{background:#e7f2ed}
+.studyTable tr.current,.studyTable tr.current:hover{background:#ffedab;color:#243940;font-weight:750}
+.studyTable tr.current button{color:inherit}
+@media(max-width:480px){.studyTable th,.studyTable td,.studyTable button{padding:6px 5px}.studyTable table,.studyTable caption{font-size:13px}.studyTable thead{font-size:12px}}
+@media print{.studyTable{overflow:visible}.studyTable tr{break-inside:avoid}}

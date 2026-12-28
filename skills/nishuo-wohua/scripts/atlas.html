@@ -1,0 +1,19 @@
+<div id="painting">
+  <div class="map-head"><h1 id="map-title"></h1><button id="expand" aria-label="展开全景图">⛶　全景</button></div>
+  <p id="map-intro"></p>
+  <div id="artslot"><div id="artboard">
+    <img id="original" src="@@IMAGE@@" alt="" draggable="false">
+    <div id="spots" role="group" aria-label="点击插画上的地点"></div>
+  </div></div>
+  <div id="trail" aria-label="知识路线"></div>
+  <div id="map-cue"><strong id="here"></strong><span id="hint"></span></div>
+</div>
+<dialog id="gallery" aria-labelledby="viewTitle">
+  <div class="endcap"><h2 id="viewTitle">全景探索</h2><div><button id="pinsBtn" class="plain">隐藏标记</button><button id="zoom" class="plain">放大</button><button id="back" class="plain">返回 ✕</button></div></div>
+  <div id="stage"></div>
+</dialog>
+<dialog id="test" aria-labelledby="qHead">
+  <div class="endcap"><b id="qProgress"></b><button class="plain" id="returnBtn">回到画中 ✕</button></div>
+  <h2 id="qHead"></h2><div id="qChoices"></div><p id="verdict" aria-live="polite"></p>
+  <div class="endcap"><button class="plain" id="revisit">回看这一站</button><button class="primary" id="qNext">下一题 →</button></div>
+</dialog>

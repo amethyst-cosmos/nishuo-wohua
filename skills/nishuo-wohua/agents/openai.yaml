@@ -1,0 +1,4 @@
+interface:
+  display_name: "你说我画 · 动态知识卡片"
+  short_description: "按你的风格创作精细插画，用代码让画中的知识可以亲手试、随时看"
+  default_prompt: "用 $nishuo-wohua 依照我的风格和材料生成精细画面，让我在画里操作、观察和理解知识。"

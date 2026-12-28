@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; frame-src 'self' about:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>你说我画</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e38;--red:#b34029;--warm:#ffcb73;--paper:#fff9ed;--mint:#94d6bb;--green:#126459;font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background-color:#0e222e;color:var(--paper);font-variant-numeric:tabular-nums}
+body,h1,h2,p,figure{margin:0}body{min-height:100vh;background:radial-gradient(ellipse at 26% 0%,#204451,#0d202c 71%);padding:0 3% 25px}
+main{max-width:1590px;margin:auto}button,summary,a{font:inherit;cursor:pointer}button{border:none;background:none;color:inherit;font-weight:650;padding:8px 13px;line-height:1.45;min-height:40px;border-radius:9px}button:hover{filter:brightness(1.09)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ed883b;outline-offset:3px}
+[hidden]{display:none!important}.row,header,footer,.brand,.switch{display:flex;align-items:center;gap:10px}.row,header,footer{justify-content:space-between}
+header{padding:20px 0 17px;border-bottom:1px solid #ffffff30}
+.brand{font-size:19px;letter-spacing:1px;font-weight:700}.brand svg{width:38px}.brand small{color:#b1c7c9;font-size:13px;font-weight:500;margin-left:7px}
+.switch{padding:4px;border:1px solid #ffffff36;border-radius:14px;gap:2px}.switch button{font-size:14px;color:#d2e0df;padding:6px 17px;min-height:34px}.switch button[aria-pressed=true]{background:#f7cb80;color:#203741}
+.spread{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(425px,1fr);gap:clamp(22px,2.8vw,46px);margin-top:25px}
+.overview{min-width:0}.intro{margin-bottom:19px}.title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font:800 clamp(29px,2.7vw,45px)/1.28 "Songti SC","STSong","SimSun",serif;letter-spacing:2px;text-wrap:balance}
+#lead{font-size:16px;line-height:1.75;color:#c4d7d7;margin-top:8px;text-wrap:pretty;max-width:54em}
+#kind{flex-shrink:0;font-size:13px;color:#fed08a;border:1px solid #f5ba6163;border-radius:5px;letter-spacing:2px;padding:2px 7px}
+#map{position:relative}#art{border-radius:17px;display:block;width:100%;box-shadow:0 10px 22px #0004}
+#map nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:12px}
+.pin{background:#102c38f5;color:#fff9ec;border:1px solid #f9d797b3;display:flex;align-items:center;justify-content:center;gap:7px;min-height:63px;box-shadow:0 4px 8px #0004}
+.pin b{font-size:13px;letter-spacing:.5px;color:#ffda9a}.placed .pin{position:absolute;transform:translate(-50%,-50%);min-height:36px;border-radius:30px;padding:5px 13px;font-size:14px;white-space:nowrap}
+.pin.pass{background:#116355;border-color:#a1e0bb}.pin.pass b{color:#c4ffdf}.pin[aria-current=true]{background:#ffd080;color:#182d37;border-color:#fff3cc;box-shadow:0 0 0 4px #9e3826,0 4px 11px 3px #38130977;z-index:1}
+.pin[aria-current=true] b{color:#943423}
+#track{flex:1;display:flex;gap:4px;margin:0 10px 0 3px}#track i{height:6px;flex:1;border-radius:4px;background:#486471}#track i.on{background:var(--mint)}
+.progress{font-size:14px;color:#ccdedc;margin-top:13px}.progress button{font-size:14px;padding:6px;color:#ffda96}
+section{position:relative;background:var(--paper);color:var(--ink);box-shadow:0 16px 40px #0002;border-radius:18px;padding:22px clamp(17px,1.75vw,31px);display:flex;flex-direction:column;min-width:0;align-self:start;min-height:100%;overflow-wrap:anywhere}
+#label{color:#8d3924;font-weight:720;font-size:14px;letter-spacing:1px}#back{color:var(--green);font-size:14px;padding:0;display:none}
+h2{font:800 clamp(23px,1.92vw,32px)/1.42 "Songti SC","STSong","SimSun",serif;margin:7px 0 9px;text-wrap:pretty}
+#scene{font-size:16px;color:#4c483d;line-height:1.8}#tabs{display:flex;gap:18px;border-bottom:1px solid #d7d9cb;margin:12px 0 15px}
+#tabs button{padding:9px 2px;border-radius:0;font-size:15px;color:#626d6d;border-bottom:3px solid transparent}
+#tabs button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+#read p,#why,#effect{line-height:1.85}#caption{margin:6px 0 13px;color:#596669;font-size:14px;line-height:1.55}#read>img{display:block;max-width:100%;max-height:270px;margin:auto}#terms{font-size:14px;color:var(--green);margin:13px 0;font-weight:650}
+#note,details{margin:14px 0;font-size:14px;color:#576468}summary{font-weight:650}details p{padding-top:9px}
+details a{color:#11645d;overflow-wrap:anywhere}
+iframe{width:100%;border:0;display:block;border-radius:10px;height:365px}
+h3{font-size:17px;margin:0 0 12px;line-height:1.7}.opt{display:block;width:100%;text-align:left;border:1px solid #c7cfc9;margin:8px 0;padding:10px 13px;font-weight:550;line-height:1.55}
+.opt:hover{background:#efe7d5}.opt.yes{background:#d4ebda;border-color:#5d9d80}.opt.no{background:#ffe1cb;border-color:#e07e50}
+#why{font-size:15px;color:#225b52;margin:15px 0 8px}#effect{background:#f7e9cb;color:#643820;padding:11px 14px;border-radius:9px;margin:10px 0;font-size:15px}
+footer{margin-top:auto;border-top:1px solid #dedbd1;padding-top:15px}#action{background:var(--red);color:white;padding:10px 18px}#prev{color:#456164;padding-left:2px}
+#panel{margin-bottom:13px}
+dialog{max-width:min(480px,91vw);padding:30px;border:1px solid var(--warm);background:var(--paper);border-radius:18px;color:var(--ink)}dialog::backdrop{background:#041820c9}dialog p{line-height:2}dialog button{margin-top:20px;background:var(--green);color:white}
+@media(min-width:951px) and (max-height:825px){header{padding:10px 0}.spread{margin-top:17px}.intro{margin-bottom:12px}#lead{font-size:15px;margin-top:5px}section{padding-top:15px;padding-bottom:15px}h1{font-size:32px}h2{font-size:24px}#tabs{margin:7px 0 10px}.progress{margin-top:6px}}
+@media(max-width:950px){main{max-width:730px}.spread{display:block;margin-top:19px}section{min-height:0;margin-top:12px}#back{display:block}header{padding:14px 0}.intro{margin-bottom:12px}.brand small{display:none}.progress{margin-top:4px}.placed .pin{padding:4px 9px;font-size:13px}#lab{max-width:520px;margin:auto}}
+@media(max-width:580px){body{padding:0 12px 18px}.brand{gap:6px;font-size:16px}.brand svg{width:27px}.switch button{font-size:13px;padding:5px 8px;min-height:30px}h1{font-size:26px;letter-spacing:.4px}#kind{font-size:11px;padding:2px 4px;letter-spacing:.5px}#lead{font-size:14px;line-height:1.7}.spread{margin-top:14px}#map nav{gap:7px}.placed .pin{font-size:12px;min-height:32px;padding:3px 7px;gap:4px}.pin b{font-size:11px}.progress,.progress button{font-size:13px}section{margin-top:5px;padding:15px}h2{font-size:22px}#scene{font-size:15px}#tabs{margin:6px 0 10px}#track{gap:2px;margin:0 2px}.pin{padding:5px}}
+@media(max-width:415px){#lead.fiction::before{content:"虚构故事　";color:#ffda96}#kind{display:none}.placed .pin{min-height:35px;padding:3px 6px}}
+@media(max-width:355px){.placed .pin span{display:none}.placed .pin{min-width:35px;min-height:35px}.placed .pin b{font-size:14px}.switch button{padding:5px 6px}header{gap:3px}#kind{display:none}}
+@media(prefers-reduced-motion:no-preference){.pin[aria-current=true]{animation:pop .36s ease-out}#effect:not([hidden]){animation:in .38s ease-out}@keyframes pop{from{transform:scale(.86)}to{transform:scale(1)}}.placed .pin[aria-current=true]{animation-name:pin}@keyframes pin{from{transform:translate(-50%,-50%) scale(.75)}to{transform:translate(-50%,-50%) scale(1)}}@keyframes in{from{opacity:.2;transform:translateY(7px)}}}
+/*__TABLE_CSS__*/
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 44 39" aria-hidden="true"><path d="M5 4H32Q36 4 36 9V23Q36 27 32 27H17L8 34V27Q2 27 2 22V8Q2 4 5 4Z" fill="#ffdc86"/><path d="M12 17Q17 22 21 17M10 11v2m12-2v2" stroke="#163541" stroke-width="2" fill="none"/><path d="M21 31L35 10L42 15L28 36L20 38Z" stroke="#142a3a" stroke-width="2" fill="#69c3ac"/></svg>你说我画<small>动态知识卡片</small></div>
+<div class="switch" id="modes"><button id="story">跟着故事</button><button id="free">自由探索</button></div></header>
+<div class="spread">
+<div class="overview"><div class="intro"><div class="title"><h1 id="title"></h1><span id="kind"></span></div><p id="lead"></p></div>
+<div id="map"><img id="art" hidden><nav id="pins" aria-label="选择知识点"></nav></div>
+<div class="row progress"><span id="status" aria-live="polite"></span><div aria-hidden="true" id="track"></div><button id="random">随机自测 ↗</button><button id="restart">重练</button></div></div>
+<section id="sheet" tabindex="-1">
+<div class="row"><div id="label"></div><button id="back">回全图 ↑</button></div>
+<h2 id="topic"></h2><p id="scene"></p>
+<div id="tabs"><button id="labTab">动手试</button><button id="readTab">读原理</button><button id="quizTab">做决定</button></div>
+<div id="panel">
+<div id="lab"></div>
+<div id="read"><img id="fig" hidden><p id="caption" hidden></p><p id="text"></p><div id="studyTable" class="studyTable" hidden></div><div id="terms"></div><p id="note"></p><details id="refs"><summary>查看出处</summary><div id="sources"></div></details></div>
+<div id="quiz"><h3 id="question"></h3><div id="options"></div><div aria-live="polite"><p id="why"></p><p id="effect" hidden></p></div></div>
+</div>
+<footer><button id="prev">← 上一站</button><button id="action">做决定 →</button></footer></section>
+</div></main>
+<dialog id="end"><h2 id="finalTitle"></h2><p id="ending"></p><button id="close">返回全图</button></dialog>
+<script>
+'use strict';
+/*__TABLE_JS__*/
+const data=/*DATA*/;
+const $=s=>document.getElementById(s), entries=data.items,n=entries.length;
+let story=!!data.story,idx=0,tab='',tries=Array(n).fill(null);
+const done=i=>entries[i].answer===tries[i], count=()=>entries.filter((d,i)=>done(i)).length;
+const nn=i=>String(i+1).padStart(2,'0'), add=(p,k,s)=>{const v=document.createElement(k);v.textContent=s;p.append(v);return v};
+const small=()=>matchMedia('(max-width:950px)').matches;
+const initial=data.lab?'lab':'read';
+$('modes').hidden=!data.story;$('labTab').hidden=!data.lab;
+if(data.art){$('map').className='placed';$('art').src=data.art;$('art').alt=data.alt;$('art').hidden=false}
+entries.forEach((d,i)=>{
+ const pin=add($('pins'),'button','');pin.className='pin';add(pin,'b','');add(pin,'span','');
+ if(data.art){pin.style.left=d.at[0]+'%';pin.style.top=d.at[1]+'%'}
+ pin.onclick=()=>show(i);add($('track'),'i','');
+});
+function progress(){
+ const num=count();
+ $('status').textContent=(story?'已完成 ':'已答对 ')+num+' / '+n;
+ entries.forEach((d,i)=>{
+  const p=$('pins').children[i],name=story?d.place:d.subject;
+  p.setAttribute('aria-current',idx===i);p.classList.toggle('pass',done(i));
+  p.firstChild.textContent=done(i)?'✓':nn(i);
+  p.lastChild.textContent=name;
+  p.title=nn(i)+' · '+name+' · '+d.subject;
+  p.setAttribute('aria-label',p.title+(done(i)?' 已答对':''));
+  $('track').children[i].classList.toggle('on',done(i));
+ });
+}
+function mode(useStory){
+ story=useStory;
+ $('story').setAttribute('aria-pressed',story);$('free').setAttribute('aria-pressed',!story);
+ document.title=($('title').textContent=story?data.story.title:data.title)+' ｜ 你说我画';
+ $('kind').textContent=story?'虚构故事':'独立知识点';
+ $('lead').textContent=story?data.story.start:data.intro;
+ $('lead').classList.toggle('fiction',story);
+ $('quizTab').textContent=story?'做决定':'自测';
+ $('prev').textContent=story?'← 上一站':'← 上一题';
+ show(idx,tab||initial,false);
+}
+function show(i,next=initial,scroll=true){
+ idx=i;const d=entries[i];progress();
+ $('label').textContent=nn(i)+' / '+n+'　'+(story?d.place+' · ':'')+d.subject;
+ $('topic').textContent=d.title;
+ $('scene').hidden=!story;$('scene').textContent=story?d.scene:'';
+ drawStudyTable($('studyTable'),d.table);
+ $('text').textContent=d.body;$('terms').textContent=(d.terms||[]).join('　');
+ $('note').textContent=d.note||'';$('fig').hidden=!d.figure;
+ $('caption').hidden=!d.figure;
+ if(d.figure){$('fig').src=d.figure;$('fig').alt='';$('caption').textContent=d.caption}
+ $('refs').open=false;$('refs').hidden=!d.sources?.length;$('sources').replaceChildren();
+ for(const s of d.sources||[]){
+  const p=add($('sources'),'p','');
+  if(s.url){const a=add(p,'a',s.label+' ↗');a.href=s.url;a.rel='noopener noreferrer';a.target='_blank'}else p.textContent=s.label;
+ }
+ $('question').textContent=story&&d.decision?d.decision:d.question;$('options').replaceChildren();
+ d.options.forEach((v,k)=>{const opt=add($('options'),'button',String.fromCharCode(65+k)+'　'+v);opt.className='opt';opt.onclick=()=>{if(done(i))return;tries[i]=k;feedback();progress()}});
+ switchTab(next);
+ if(scroll&&small()){$('sheet').focus({preventScroll:true});$('sheet').scrollIntoView({block:'start'})}
+}
+function switchTab(t){
+ tab=t;
+ for(const key of ['lab','read','quiz']){$(key).hidden=key!==t;$(key+'Tab').setAttribute('aria-pressed',key===t)}
+ $('lab').replaceChildren();
+ if(t==='lab'){
+  const f=document.createElement('iframe');f.title=entries[idx].subject+' · 互动演示';f.setAttribute('sandbox','allow-scripts');
+  f.srcdoc=data.lab.replace('/*INDEX*/0',String(idx));$('lab').append(f);
+ }
+ feedback();
+}
+function feedback(){
+ const d=entries[idx],ok=done(idx),k=tries[idx];
+ [...$('options').children].forEach((b,j)=>{
+  b.classList.toggle('yes',ok&&k===j);b.classList.toggle('no',!ok&&k===j);
+  b.setAttribute('aria-pressed',k===j);b.setAttribute('aria-disabled',ok);
+ });
+ $('why').textContent=k===null?'':(ok?'答对了。':'再想想。')+d.why;
+ $('effect').hidden=!(ok&&story);$('effect').textContent=story&&ok?d.effect:'';
+ $('action').textContent=tab!=='quiz'?(story?'做决定 →':'试一题 →'):!ok?(data.lab?'再看演示':'再读原理'):count()===n?(story?'看结局 ✦':'看结果 ✦'):(story?'下一站 →':'下一题 →');
+}
+window.addEventListener('message',e=>{
+ const f=$('lab').firstElementChild;
+ if(f&&e.source===f.contentWindow&&Number.isFinite(e.data?.height)){
+  f.style.height=Math.min(980,Math.max(120,e.data.height))+'px';
+ }
+});
+$('labTab').onclick=()=>switchTab('lab');$('readTab').onclick=()=>switchTab('read');$('quizTab').onclick=()=>switchTab('quiz');
+$('story').onclick=()=>mode(true);$('free').onclick=()=>mode(false);
+$('action').onclick=()=>{
+ if(tab!=='quiz')return switchTab('quiz');
+ if(!done(idx))return switchTab(initial);
+ if(count()===n){
+  $('finalTitle').textContent=story?'尾声':'全部答对了';
+  $('ending').textContent=story?data.story.ending:'试试只看图，按任意顺序讲出这 '+n+' 个知识点。';
+  $('end').showModal();return;
+ }
+ let next=(idx+1)%n;while(done(next))next=(next+1)%n;show(next);
+};
+$('prev').onclick=()=>show((idx+n-1)%n);
+function home(){$('pins').children[idx].focus({preventScroll:true});$('map').scrollIntoView({block:'center'})}
+$('back').onclick=home;$('close').onclick=()=>{$('end').close();home()};
+$('restart').onclick=()=>{tries.fill(null);show(0,initial,false)};
+$('random').onclick=()=>{
+ let order=entries.map((d,i)=>i).filter(i=>!done(i));
+ if(!order.length){order=entries.map((d,i)=>i)}
+ const chosen=order[Math.floor(Math.random()*order.length)];tries[chosen]=null;show(chosen,'quiz');
+};
+mode(story);
+</script></body></html>
