@@ -8,9 +8,17 @@
 
 ## 安装
 
-下载 [0.4.0 的技能包](https://github.com/amethyst-cosmos/nishuo-wohua/releases/download/v0.4.0/nishuo-wohua-0.4.0.zip)，解压后将整个 `nishuo-wohua` 目录放进支持 SKILL.md 的智能体技能目录。也可直接使用仓库里的 [技能目录](skills/nishuo-wohua)。刷新技能列表后，说「你说我画」并给出内容。
+下载 [0.5.1 的技能包](https://github.com/amethyst-cosmos/nishuo-wohua/releases/download/v0.5.1/nishuo-wohua-0.5.1.zip)，解压后将整个 `nishuo-wohua` 目录放进支持 SKILL.md 的智能体技能目录。也可直接使用仓库里的 [技能目录](skills/nishuo-wohua)。刷新技能列表后，说「你说我画」并给出内容。
 
 制作完整作品需要宿主能生成和查看图片、编写和运行代码。随附组装器使用 Python 3 标准库。包内不含模型或密钥。仅有文本能力时可以整理分镜和提示词，无法生成完整互动卡片。完成的单文件 HTML 可用浏览器离线打开。
+
+## 让画面解释原题
+
+例如一句「正方形的边长翻倍，面积也翻倍」。可以在一块铺满砖的庭院里把两条边都拉长一倍。沿两条边各数两块砖，总共需要四块。卡片保留原句，指出它漏算了另一个方向，再问边长变成三倍会怎样。
+
+多项材料可以看图找线索、核对原说法、遮住解释后练习。遇到错误要讲理由、给改法、用新例验证。缺少依据的内容标为待核，不参与计分。模型仍可能误判或漏掉语境，使用前请核对重要知识。详见[画面与纠错](skills/nishuo-wohua/references/meaning.md)和[互动卡验收](skills/nishuo-wohua/references/memory.md)。
+
+部分宿主限制脚本。新看图练习模板附带图文阅读内容，完整互动请在浏览器打开本地 HTML。
 
 ## 试着这样说
 

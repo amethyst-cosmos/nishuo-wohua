@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>
+*{box-sizing:border-box}body{--ink:#1b302e;--muted:#5a6862;--paper:#fffdf7;--line:#d6d9cc;--accent:#12594f;--on:#fff;--rust:#963a21;--soft:color-mix(in srgb,var(--accent) 8%,white);margin:0;color:var(--ink);background:#f6f4ec;font:16px/1.6 system-ui,"PingFang SC",sans-serif;overflow-wrap:anywhere}
+main{max-width:1540px;margin:auto;padding:24px 3.4vw}header,.row,nav,.foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.foot,.apart{justify-content:space-between}header{padding:0 0 16px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.12em}.brand svg{width:31px;fill:none;stroke:var(--ink);stroke-width:2}.brand span{font:12px Georgia;letter-spacing:.16em;color:var(--muted)}
+button,summary{font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}button{border:1px solid var(--line);background:var(--paper);color:inherit;border-radius:11px;padding:8px 14px;min-height:43px;transition:background .16s}button:hover{border-color:var(--ink)}button:focus-visible,summary:focus-visible{outline:3px solid #d7792a;outline-offset:2px}button[aria-pressed=true],.solid{background:var(--accent);color:var(--on);border-color:var(--accent)}h1,h2,h3{font-family:Georgia,"Songti SC",serif;line-height:1.23}h1{font-size:clamp(26px,3vw,46px);margin:23px 0 8px;letter-spacing:-.025em}p{margin:.24em 0 .65em}#intro{color:var(--muted);max-width:72em;margin-bottom:20px}.spread{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(336px,1fr);gap:22px;align-items:start}.spread>*{min-width:0}.plate{position:relative;border-radius:19px;box-shadow:0 4px 18px #28353315;overflow:hidden;background:#eae7dd}.plate>img{display:block;width:100%;max-height:69vh;object-fit:contain}.stage{position:absolute}.pin{position:absolute;display:grid;place-items:center;border-radius:50%;border:2px solid #fffdf8;color:#182f2b;background:#fffbe9ed;box-shadow:0 1px 6px #15262280;padding:0;min-height:0;font:700 15px/1 Georgia,serif;transform:translate(-50%,-50%);width:37px;height:37px}.pin[aria-pressed=true]{box-shadow:0 0 0 4px #fff9,0 0 0 7px #243a3499;border-color:white;z-index:1}.pin:hover{z-index:4}.caption,small,.tag,.number{color:var(--muted);font-size:13px}.caption{margin:.7em 0}.number{font:700 14px Georgia,serif;letter-spacing:.06em}.strip{display:flex;gap:6px;flex-wrap:wrap}.strip button{min-width:43px;position:relative;padding:7px 11px}.strip button[data-trouble=true]::after{content:'';position:absolute;right:4px;top:4px;border-radius:50%;background:#cb683d;width:6px;height:6px;box-shadow:0 0 0 1px white}.strip button[data-trouble=true][aria-pressed=true]::after{background:#ffd4a3}
+.panel{padding:clamp(15px,1.6vw,26px);border:1px solid var(--line);border-radius:19px;background:var(--paper);box-shadow:0 4px 18px #28353308}.tag{font-weight:650;letter-spacing:.045em}.tag.issue{color:var(--rust)}.cue{display:flex;align-items:center;gap:12px;margin:14px 0 16px;color:var(--ink);font-size:15px}.crop{display:block;position:relative;overflow:hidden;flex:0 0 30%;aspect-ratio:1.36;border-radius:10px;background:#efe7d9}.crop img{position:absolute;max-width:none;height:auto}.cue strong{color:var(--muted);display:block;font-size:12px;letter-spacing:.12em}h2{margin:.35em 0 .45em;font-size:clamp(23px,2vw,32px)}.source,.fix,#feedback{padding:12px 15px;border-radius:10px;margin:11px 0;white-space:pre-line}.source{background:#efede6}.source.issue{background:#faeee3;color:#79361e}.fix{background:var(--soft)}.source b,.fix b,.block b{font-size:13px;display:block;margin-bottom:3px;letter-spacing:.065em}.block{padding:6px 0;white-space:pre-line}.block b{color:var(--muted)}.foot{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}.foot button{flex:1}.choices{display:grid;gap:9px;margin:12px 0}.choices button{text-align:left;min-height:47px}.choices .yes,#feedback.yes{background:#e4f2e7;color:#0b5431;border-color:#50876f}.choices .no,#feedback.no{background:#fae6dc;color:#852d16;border-color:#bc694c}#feedback{font-size:15px}#feedback strong{display:block}#score{font-variant-numeric:tabular-nums}
+#inventory{margin-top:22px;border-top:1px solid var(--line);padding:16px 0}summary{font-weight:700;font-size:16px;padding:6px 0}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:10px 6px}td:first-child,th:first-child{width:58px}td:nth-child(2){width:40%}th{font-size:13px;color:var(--muted)}td button{width:44px;padding:6px}#tabletools{margin:10px 0}.caption button{padding:3px 8px;min-height:36px}.home{padding:8px 0 0}.muted{color:var(--muted)}.fade{animation:appear .22s ease-out}@keyframes appear{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}[hidden]{display:none!important}
+@media(max-width:930px){.spread{grid-template-columns:1fr;gap:13px}.plate>img{max-height:54vh}main{padding:14px 4vw}.brand span{display:none}.pin{width:32px;height:32px;font-size:13px}nav{gap:5px}nav button{padding:7px 10px}.caption{font-size:12px}.strip{flex-wrap:nowrap;overflow-x:auto;padding:4px 3px 8px}.strip button{flex:none}h1{margin-top:14px}#intro{font-size:14px;margin-bottom:12px}.cue{margin:10px 0}.panel{font-size:15px}.brand{font-size:14px}.home{padding-top:1px}}
+@media(max-width:560px){header nav{width:100%}nav button{flex:1;padding:7px 4px}td,th{font-size:13px;padding:8px 3px}.plate{border-radius:12px}.cue{font-size:14px}header{padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body:not(.ready) :is(nav,.panel,#inventory,#stage,#clean){display:none}body:not(.ready) .spread{display:block}
+body.ready #reading{display:none}.notice,.static{background:var(--paper);padding:12px 18px;margin:10px 0;border:1px solid var(--line);border-radius:12px}.notice{color:var(--accent)}.static p{margin:9px 0}
+.crop.framed{flex-basis:34%;max-width:170px}.crop.framed img{height:auto}.cue>div:last-child{min-width:0}
+</style></head>
+<body><main><header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 7Q10 3 16 9Q24 3 30 7V26Q23 23 16 28Q10 23 2 26Z M16 9V28 M6 13L12 15M20 15L26 13M6 18L12 20M20 20L26 18"/></svg>你说我画 <span>FIELD NOTES</span></div><nav aria-label="学习模式"><button id="read">看图学</button><button id="review">辨原文</button><button id="test">看图测</button></nav></header>
+<h1 id="title">@@TITLE@@</h1><p id="intro">@@INTRO@@</p>
+<div class="spread"><div><div class="plate" id="plate"><img id="art" src="@@ART@@" alt="@@ALT@@"><div class="stage" id="stage"></div></div>
+<div class="row apart caption"><span id="hint"></span><button id="clean" aria-pressed="false">隐藏标记</button></div>
+<div id="index" class="strip" aria-label="按编号选看"></div><div id="legend" class="caption"></div></div>
+<article class="panel" id="panel"><div class="row apart"><span class="number" id="count"></span><span id="badge" class="tag"></span></div>
+<div id="body" aria-live="polite"></div>
+<div class="foot"><button id="prev">← 上一个</button><button id="next" class="solid">下一个 →</button></div>
+<div class="row apart home" id="progress"><small id="score" aria-live="polite"></small><button id="reset">重新练习</button></div></article></div>
+<details id="inventory"><summary>逐条核对原文</summary><div id="tabletools" class="row"><button id="mask" aria-pressed="false">遮住判断与改法</button><small>原文可能有误，请先判断，再核对。</small></div>
+<table><thead><tr><th>定位</th><th>原说法</th><th>判断与准确表述</th></tr></thead><tbody id="rows"></tbody></table></details>
+<section id="reading">@@STATIC@@</section></main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), items=data.items, all=items.map((_,i)=>i);
+const issues=all.filter(i=>items[i].status!=='成立'), quiz=all.filter(i=>Number.isInteger(items[i].answer));
+const tag=(name,text='',cls='')=>{let n=document.createElement(name);n.className=cls;n.textContent=text;return n};
+const btn=(text,fn,cls='')=>{let n=tag('button',text,cls);n.type='button';n.onclick=fn;return n};
+const pressed=(n,on)=>n.setAttribute('aria-pressed',String(on));
+const num=i=>String(i+1).padStart(2,'0');
+let mode='read',current=0,answers=new Map(),mask=false,hidden=false,order=new Map();
+function mix(){
+ for(const i of quiz){
+  let a=items[i].choices.map((_,k)=>k);
+  for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}
+  order.set(i,a)
+ }
+}
+mix();
+function list(){return mode==='test'?quiz:mode==='review'?issues:all}
+const counts=[...new Set(items.map(x=>x.status))].map(s=>s+' '+items.filter(x=>x.status===s).length).join('　');
+const isRight=i=>answers.has(i)&&answers.get(i)===items[i].answer;
+function choose(i,scroll=false){
+ if(!list().includes(i))return;
+ current=i;draw();
+ if(scroll&&matchMedia('(max-width:930px)').matches)$('panel').scrollIntoView({block:'nearest'})
+}
+function change(m){
+ mode=m;const l=list();
+ if(!l.includes(current))current=l[0];
+ if(m==='test')$('inventory').open=false;
+ draw()
+}
+function label(n,i){n.dataset.point=i;n.setAttribute('aria-label','第 '+(i+1)+' 处'+(mode==='test'?'':' · '+items[i].label));pressed(n,i===current)}
+function map(){
+ const im=$('art'),w=im.clientWidth,h=im.clientHeight;
+ if(!im.naturalWidth||!w||!h)return;
+ const scale=Math.min(w/im.naturalWidth,h/im.naturalHeight),W=scale*im.naturalWidth,H=scale*im.naturalHeight;
+ const stage=$('stage');stage.replaceChildren();
+ Object.assign(stage.style,{width:W+'px',height:H+'px',left:(w-W)/2+'px',top:(h-H)/2+'px'});
+ const pins=[],l=list(),d=matchMedia('(max-width:930px)').matches?32:37;
+ for(const i of [current,...l.filter(i=>i!==current)]){
+  const [x,y]=items[i].at.map((v,j)=>v*(j?H:W)/100);
+  let px=Math.min(Math.max(d/2+1,x),W-d/2-1),py=Math.min(Math.max(d/2+1,y),H-d/2-1);
+  if(pins.some(([a,b])=>Math.hypot(a-px,b-py)<d+8))continue;
+  const n=btn(num(i),()=>choose(i,true),'pin');label(n,i);
+  Object.assign(n.style,{left:px+'px',top:py+'px'});stage.append(n);pins.push([px,py])
+ }
+ stage.hidden=hidden;
+ $('hint').textContent=hidden?'看图回想，或从下方选编号':pins.length<l.length?'图中只显示能分开的标记，下方可选全部编号':'点画中的标记，或选下方编号';
+ $('clean').textContent=hidden?'显示标记':'隐藏标记';pressed($('clean'),hidden)
+}
+function crop(t){
+ const box=tag('div','','cue'),frame=tag('div','','crop'),im=tag('img');
+ im.src=$('art').src;im.alt='第 '+(current+1)+' 处局部';
+ const ratio=$('art').naturalWidth/($('art').naturalHeight||1)||1.4,wr=Math.max(3,ratio*2.2/1.36),hr=wr*1.36/ratio;
+ im.style.width=wr*100+'%';
+ im.style.left=Math.max(100-wr*100,Math.min(0,50-t.at[0]*wr))+'%';
+ im.style.top=Math.max(100-hr*100,Math.min(0,50-t.at[1]*hr))+'%';
+ if(t.box){
+  const [x,y,w,h]=t.box;
+  frame.classList.add("framed");frame.style.aspectRatio=String(w*ratio/h);
+  Object.assign(im.style,{width:10000/w+'%',left:(-100*x/w)+'%',top:(-100*y/h)+'%'})
+ }
+ frame.append(im);const cue=tag('div');cue.append(tag('strong','观察线索'),document.createTextNode(t.cue));box.append(frame,cue);return box
+}
+function block(cls,k,s){
+ const n=tag('div','',cls);n.append(tag('b',k),document.createTextNode(s));return n
+}
+function explain(root,t){
+ root.append(block('source'+(t.status==='成立'?'':' issue'),'原说法  ·  '+t.status,t.source),block('block',({'有误':'错在哪里','有条件':'适用边界','待核':'还缺什么','成立':'为什么成立'})[t.status],t.why),block('fix',t.status==='待核'?'如何核实':t.status==='成立'?'准确表述':'建议改为',t.fix),block('block','换个情境验证',t.example));
+ if(t.evidence)root.append(block('block muted','依据',t.evidence))
+}
+function score(){
+ $('score').textContent='已答 '+answers.size+' / '+quiz.length+'　答对 '+quiz.filter(isRight).length+' 题'
+}
+function ask(root,t){
+ root.append(tag('h2',t.ask));const opts=tag('div','','choices');
+ const i=current;
+ for(const a of order.get(i)){
+  let b=btn(t.choices[a],()=>{answers.set(i,a);paint();score();$('body').querySelector('[data-choice="'+a+'"]').focus({preventScroll:true})});
+  b.dataset.choice=a;pressed(b,answers.get(i)===a);if(answers.get(i)===a)b.className=isRight(i)?'yes':'no';opts.append(b)
+ }
+ root.append(opts);
+ if(!answers.has(i))return;
+ const ok=isRight(i),f=tag('div','',ok?'yes':'no');f.id='feedback';
+ f.append(tag('strong',ok?'答对了':'再想一想'),tag('div','你的选择 · '+t.choices[answers.get(i)]),tag('div','正确答案 · '+t.choices[t.answer]),tag('div',t.reason||t.why));root.append(f);
+ const more=tag('details');more.append(tag('summary','回看原说法与依据'));explain(more,t);root.append(more)
+}
+function paint(){
+ const t=items[current],root=$('body');root.replaceChildren(crop(t));
+ if(mode==='test')ask(root,t);
+ else{root.append(tag('h2',t.label));explain(root,t)}
+}
+function table(){
+ $('rows').replaceChildren();pressed($('mask'),mask);$('mask').textContent=mask?'显示判断与改法':'遮住判断与改法';
+ items.forEach((t,i)=>{
+ const tr=tag('tr'),td=tag('td');td.append(btn(num(i),()=>{mode='read';choose(i);$('panel').scrollIntoView({block:'start'})}));
+ const cell=tag('td',mask?'•••':t.status+' · '+t.fix);
+ if(mask)cell.setAttribute('aria-label','已遮住');tr.append(td,tag('td',t.source),cell);$('rows').append(tr)
+ })
+}
+function draw(){
+ const l=list(),test=mode==='test',t=items[current];
+ for(const m of ['read','review','test'])pressed($(m),mode===m);
+ $('intro').textContent=test?'观察画中的细节，选择答案。可以改选，按最后一次作答计分。':data.intro;
+ $('review').hidden=!issues.length;$('review').textContent='辨原文 '+issues.length;
+ $('test').hidden=!quiz.length;$('inventory').hidden=test;$('progress').hidden=!test;
+ $('prev').parentElement.hidden=l.length<2;
+ $('index').replaceChildren();
+ for(const i of l){const n=btn(num(i),()=>choose(i,true));label(n,i);n.dataset.trouble=!test&&issues.includes(i);$('index').append(n)}
+ const a=$('index').querySelector('[aria-pressed=true]');if(a)$('index').scrollLeft=a.offsetLeft-$('index').offsetLeft-$('index').clientWidth/2+20;
+ $('count').textContent='NO. '+num(current)+'　/　'+(l.indexOf(current)+1)+' of '+l.length;
+ $('legend').textContent=test?'可重复作答，重新练习会清空成绩。':issues.length?'橙点标出需辨析的原文。点「辨原文」可逐项核对。':'每个编号对应画中一处可观察的线索。';
+ if(!test)$('legend').textContent=counts+'　'+$('legend').textContent;
+ $('badge').textContent=test?'看图判断':t.status;$('badge').className='tag'+(!test&&t.status!=='成立'?' issue':'');
+ map();paint();score();$('body').classList.remove('fade');void $('body').offsetWidth;$('body').classList.add('fade')
+}
+function move(dir){let l=list();choose(l[(l.indexOf(current)+dir+l.length)%l.length]);if($('panel').getBoundingClientRect().top<0)$('panel').scrollIntoView({block:'start'})}
+for(const m of ['read','review','test'])$(m).onclick=()=>change(m);
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('mask').onclick=()=>{mask=!mask;table()};
+$('clean').onclick=()=>{hidden=!hidden;map()};$('reset').onclick=()=>{answers.clear();mix();choose(quiz[0])};
+document.title=data.title;$('title').textContent=data.title;$('art').alt=data.alt;
+document.body.style.setProperty('--accent',data.accent);
+const lin=data.accent.slice(1).match(/../g).map(c=>parseInt(c,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+if(.2126*lin[0]+.7152*lin[1]+.0722*lin[2]>.179)document.body.style.setProperty('--on','#000');
+window.addEventListener('resize',map);$('art').addEventListener('load',draw);table();draw();document.body.classList.add('ready');$('reading').remove();draw()
+</script></body></html>
